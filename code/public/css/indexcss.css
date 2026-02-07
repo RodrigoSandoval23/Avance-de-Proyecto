@@ -1,0 +1,231 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & THEME
+   ========================================================================== */
+:root {
+  /* Warm Palette - Consistent with the project theme */
+  --primary-gradient: linear-gradient(135deg, #c24d32 0%, #3d1510 100%);
+
+  /* UI Colors */
+  --button-color: #f6c23e;
+  --button-hover: #d4a01e;
+  --link-accent: #c24d32;
+
+  /* Neutral Colors */
+  --text-dark: #2d3748;
+  --text-muted: #718096;
+  --white: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Crucial: padding doesn't increase element width */
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--primary-gradient);
+  min-height: 100vh;
+
+  /* Center the card vertically and horizontally in the viewport */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ==========================================================================
+   3. UTILITIES & ACCESSIBILITY
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ==========================================================================
+   4. LOGIN CARD COMPONENT
+   ========================================================================== */
+.login-card {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+
+  display: flex;
+  overflow: hidden;
+  position: relative;
+
+  /* Dimensions */
+  width: 100%;
+  max-width: 900px;
+  min-height: 500px;
+}
+
+/* Close Button (X) */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 10;
+
+  background: none;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-dark);
+  line-height: 1;
+  cursor: pointer;
+
+  /* Ensure proper alignment if using an anchor <a> tag */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   5. LEFT COLUMN: IMAGE SECTION
+   ========================================================================== */
+.login-image-section {
+  flex: 1; /* Takes up 50% width */
+  background: linear-gradient(to bottom, #c24d32, #5e2117);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px; /* Prevents image from touching edges */
+}
+
+.car-image {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  object-fit: cover; /* Ensures image aspect ratio is preserved */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   6. RIGHT COLUMN: FORM SECTION
+   ========================================================================== */
+.login-form-section {
+  flex: 1; /* Takes up 50% width */
+  padding: 60px 50px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically centers the form content */
+}
+
+.form-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.form-header h1 {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   7. FORM ELEMENTS
+   ========================================================================== */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+/* Highlight border color on focus */
+.input-group input:focus {
+  border-color: var(--link-accent);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--button-color);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-bottom: 15px;
+}
+
+.login-btn:hover {
+  background-color: var(--button-hover);
+}
+
+/* Form Footer Links (Forgot Password / Sign Up) */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 40px;
+}
+
+.action-link {
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.3s;
+}
+
+.action-link:hover,
+.forgot-pass:hover {
+  color: var(--link-accent);
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.form-footer a {
+  color: var(--link-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 768px) {
+  .login-card {
+    flex-direction: column; /* Stack image and form vertically */
+    max-width: 400px;
+    height: auto;
+  }
+
+  /* Hide image on mobile for a cleaner, faster-loading interface */
+  .login-image-section {
+    display: none;
+  }
+
+  .login-form-section {
+    padding: 40px 30px;
+  }
+}

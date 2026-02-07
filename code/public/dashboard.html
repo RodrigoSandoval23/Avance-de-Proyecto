@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advisor Dashboard</title>
+    <link rel="stylesheet" href="css/dashboardcss.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="brand"><h1>SM Soluciones Mecanicas</h1></div>
+      <div class="nav-actions">
+        <button id="langToggleBtn" class="lang-btn">English</button>
+
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-container">
+      <div class="dashboard-controls">
+        <div class="status-tabs">
+          <button class="tab-btn active" data-status="all">Todos</button>
+          <button class="tab-btn" data-status="reception">Recepción</button>
+          <button class="tab-btn" data-status="in-progress">En trabajo</button>
+          <button class="tab-btn" data-status="ready">Listo</button>
+        </div>
+
+        <button class="add-vehicle-btn translate">+ Agregar vehiculo</button>
+      </div>
+
+      <div id="vehicleGrid" class="vehicle-grid"></div>
+    </main>
+
+    <div id="vehicleModal" class="modal-overlay">
+      <div class="modal-content animated-modal">
+        <div class="modal-header">
+          <h2 id="modalTitle" class="translate">Vehicle Details</h2>
+          <button class="close-modal-btn" id="closeDetailModal">&times;</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="addVehicleModal" class="modal-overlay">
+      <div class="modal-content animated-modal">
+        <div class="modal-header">
+          <h2 class="translate">Register New Vehicle</h2>
+          <button class="close-modal-btn" id="closeAddModal">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <form id="addVehicleForm">
+            <div class="input-row">
+              <div class="input-group">
+                <label for="newMake" class="sr-only">Make</label>
+                <input
+                  type="text"
+                  id="newMake"
+                  placeholder="Make (e.g. Ford)"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="newModel" class="sr-only">Model</label>
+                <input
+                  type="text"
+                  id="newModel"
+                  placeholder="Model (e.g. Explorer)"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="newClient" class="sr-only">Client Name</label>
+              <input
+                type="text"
+                id="newClient"
+                placeholder="Client Full Name"
+                required
+              />
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="newPlate" class="sr-only">License Plate</label>
+                <input
+                  type="text"
+                  id="newPlate"
+                  placeholder="Plate (7 chars)"
+                  maxlength="7"
+                  required
+                  style="text-transform: uppercase"
+                />
+              </div>
+              <div class="input-group">
+                <label for="newPhone" class="sr-only">Phone</label>
+                <input
+                  type="tel"
+                  id="newPhone"
+                  placeholder="Phone (10 digits)"
+                  maxlength="10"
+                  required
+                  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="modal-submit-btn">
+              Register Vehicle
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="quoteModal" class="modal-overlay" style="display: none">
+      <div class="modal-content animated-modal" style="max-width: 600px">
+        <div class="modal-header">
+          <h2 class="translate">Create Quote</h2>
+          <button
+            class="close-modal-btn"
+            onclick="
+              document.getElementById('quoteModal').style.display = 'none'
+            "
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p style="margin-bottom: 15px; color: #718096">
+            Add services to move this vehicle to 'In Progress'.
+          </p>
+
+          <div id="quoteItemsContainer"></div>
+
+          <button
+            type="button"
+            onclick="app.addQuoteRow()"
+            style="
+              margin-top: 10px;
+              background: #edf2f7;
+              border: 1px solid #cbd5e0;
+              padding: 8px 12px;
+              border-radius: 4px;
+              cursor: pointer;
+              font-weight: 500;
+            "
+          >
+            + Add Service
+          </button>
+
+          <div
+            style="
+              margin-top: 20px;
+              font-size: 1.2rem;
+              font-weight: bold;
+              text-align: right;
+              border-top: 1px solid #eee;
+              padding-top: 10px;
+            "
+          >
+            Grand Total: <span id="quoteTotalDisplay">$0.00</span>
+          </div>
+
+          <div class="modal-actions" style="margin-top: 20px">
+            <button onclick="app.submitQuote()" class="modal-submit-btn">
+              Confirm Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/classes.js"></script>
+    <script src="js/translation.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  </body>
+</html>

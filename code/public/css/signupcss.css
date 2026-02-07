@@ -1,0 +1,313 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & THEME
+   ========================================================================== */
+:root {
+  /* Brand Palette - Warm tones for automotive/workshop theme */
+  --primary-gradient: linear-gradient(135deg, #c24d32 0%, #3d1510 100%);
+
+  /* UI Colors */
+  --button-color: #f6c23e;
+  --button-hover: #d4a01e;
+  --link-accent: #c24d32;
+
+  /* Neutral Colors */
+  --text-dark: #2d3748;
+  --text-muted: #718096;
+  --white: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+/* ==========================================================================
+   2. RESET & BASE STYLES
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Ensures padding doesn't affect element width */
+}
+
+body {
+  font-family:
+    "Poppins", sans-serif; /* Note: Ensure font is imported in HTML head */
+  background: var(--primary-gradient);
+  min-height: 100vh;
+
+  /* Centering the card vertically and horizontally */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; /* Prevents card from touching edges on small screens */
+}
+
+/* ==========================================================================
+   3. UTILITIES & ACCESSIBILITY
+   ========================================================================== */
+
+/* Screen Reader Only: Hides content visually but keeps it available for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ==========================================================================
+   4. CARD COMPONENT (MAIN CONTAINER)
+   ========================================================================== */
+.card {
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+
+  /* Layout: Side-by-side flex container */
+  display: flex;
+  overflow: hidden;
+  position: relative;
+
+  /* Dimensions */
+  width: 100%;
+  max-width: 900px;
+  min-height: 550px; /* Accommodates Signup form height */
+}
+
+/* Close Button (X) */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 10; /* Ensures button stays above content */
+
+  background: none;
+  border: none;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--text-dark);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Link tag specific reset for the close button */
+a.close-btn {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   5. LEFT COLUMN: IMAGE SECTION
+   ========================================================================== */
+.image-section {
+  flex: 1; /* Takes up 50% of the space */
+  background: linear-gradient(to bottom, #c24d32, #5e2117);
+
+  /* Centers the image content */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.car-image {
+  width: 100%;
+  height: auto;
+  max-width: 400px;
+  object-fit: cover; /* Maintains aspect ratio without stretching */
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   6. RIGHT COLUMN: FORM SECTION
+   ========================================================================== */
+.form-section {
+  flex: 1; /* Takes up the other 50% */
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically centers the form */
+}
+
+.form-header {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.form-header h1 {
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.form-header p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   7. FORM ELEMENTS & INPUTS
+   ========================================================================== */
+.input-group {
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+/* Layout for side-by-side inputs (e.g., Role & Phone) */
+.input-row {
+  display: flex;
+  gap: 15px;
+}
+
+/* Ensure nested input groups inside rows behave correctly */
+.input-row .input-group {
+  margin-bottom: 15px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  background-color: #fff;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--link-accent);
+}
+
+/* Custom styling for Select Dropdowns */
+select {
+  appearance: none; /* Removes default browser arrow */
+  /* Replaces default arrow with a custom SVG for consistent cross-browser styling */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%232d3748%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px top 50%;
+  background-size: 12px auto;
+}
+
+/* Password Field Wrapper (for eye icon) */
+.password-group {
+  position: relative;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%); /* Perfectly centers icon vertically */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-password svg {
+  stroke: var(--text-muted);
+  transition: stroke 0.3s;
+}
+
+.toggle-password:hover svg {
+  stroke: var(--link-accent);
+}
+
+/* Submit Button */
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--button-color);
+  color: var(--white);
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.submit-btn:hover {
+  background-color: var(--button-hover);
+}
+
+.form-footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.form-footer a {
+  color: var(--link-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   8. FEEDBACK & ANIMATIONS
+   ========================================================================== */
+.success-banner {
+  background-color: #c6f6d5; /* Light Green */
+  color: #22543d; /* Dark Green */
+  border: 1px solid #9ae6b4;
+  padding: 12px 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE DESIGN
+   ========================================================================== */
+/* Tablet and Mobile Breakpoint */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column; /* Stack image and form vertically */
+    max-width: 400px;
+    height: auto;
+  }
+
+  /* Hide the image section on mobile to save space */
+  .image-section {
+    display: none;
+  }
+
+  .form-section {
+    padding: 30px;
+  }
+
+  /* Stack input rows vertically on small screens */
+  .input-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

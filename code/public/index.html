@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <link rel="stylesheet" href="css/indexcss.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <div class="login-card">
+        <button class="close-btn" aria-label="Close modal">&times;</button>
+
+        <div class="login-image-section">
+          <img
+            src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800"
+            alt="White Ford SUV in desert"
+            class="car-image"
+          />
+        </div>
+
+        <div class="login-form-section">
+          <div class="form-header">
+            <h1>Login your Account</h1>
+          </div>
+
+          <form id="loginForm">
+            <div class="input-group">
+              <label for="email" class="sr-only">Email Id</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email Id"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="password" class="sr-only">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+
+            <div class="form-actions">
+              <a href="#" class="action-link forgot-pass">Forgot password?</a>
+            </div>
+          </form>
+
+          <div class="form-footer">
+            <p>New member? <a href="signup.html">Sign Up</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/classes.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

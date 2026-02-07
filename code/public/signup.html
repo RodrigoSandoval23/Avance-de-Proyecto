@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="css/signupcss.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <div class="card signup-card">
+        <a href="index.html" class="close-btn" aria-label="Close modal"
+          >&times;</a
+        >
+
+        <div class="image-section">
+          <img
+            src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=800"
+            alt="White Ford SUV in desert"
+            class="car-image"
+          />
+        </div>
+
+        <div class="form-section">
+          <div class="form-header">
+            <h1>Create Account</h1>
+            <p>Join us today! Enter your details below to get started.</p>
+          </div>
+
+          <form id="signupForm">
+            <div class="input-group">
+              <label for="fullname" class="sr-only">Full Name</label>
+              <input
+                type="text"
+                id="fullname"
+                name="fullname"
+                placeholder="Full Name"
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label for="email" class="sr-only">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Email Address"
+                required
+              />
+            </div>
+
+            <div class="input-row">
+              <div class="input-group">
+                <label for="role" class="sr-only">Role</label>
+                <select id="role" name="role" required>
+                  <option value="" disabled selected>Select Role</option>
+                  <option value="driver">Administrator</option>
+                  <option value="passenger">Service Advisor</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="phone" class="sr-only">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="Phone (10 digits)"
+                  maxlength="10"
+                  minlength="10"
+                  oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-group password-group">
+              <label for="password" class="sr-only">Password</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Password"
+                required
+              />
+              <span
+                class="toggle-password"
+                onclick="togglePassword('password')"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#718096"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+
+            <div class="input-group password-group">
+              <label for="confirm-password" class="sr-only"
+                >Confirm Password</label
+              >
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirm-password"
+                placeholder="Confirm Password"
+                required
+              />
+              <span
+                class="toggle-password"
+                onclick="togglePassword('confirm-password')"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#718096"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign Up</button>
+          </form>
+
+          <div class="form-footer">
+            <p>Already a member? <a href="index.html">Login here</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/classes.js"></script>
+    <script src="js/signupjs.js"></script>
+  </body>
+</html>
